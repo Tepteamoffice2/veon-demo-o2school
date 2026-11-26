@@ -1,0 +1,130 @@
+---
+import { Picture } from "astro:assets";
+import classPhoto from "../assets/class-girl.jpg";
+import { contacts } from "../data/school";
+---
+<section id="hero" class="hero" aria-labelledby="hero-title" data-rec="R-001">
+  <div class="hero__grid">
+    <h1 id="hero-title" class="hero__title">Білінгвальна школа повного дня у&nbsp;Львові</h1>
+    <span class="hero__axis" aria-hidden="true"></span>
+    <div class="hero__echo echo" lang="en">A bilingual full-day school in Lviv</div>
+
+    <div class="hero__lead">
+      <p class="hero__sub">Ліцензована школа НУШ + Cambridge: половина занять англійською, два наставники в кожному класі, чотири локації у Львові та Винниках.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary hero__cta" href="#admission" data-rec="R-002,S-R102">Записатися на екскурсію</a>
+        <div class="hero__phone">або подзвоніть <a class="link" href={contacts.phoneHref} data-rec="R-002">{contacts.phoneShort}</a></div>
+      </div>
+    </div>
+
+    <figure class="hero__photo" data-rec="R-015">
+      <Picture
+        src={classPhoto}
+        formats={["avif", "webp"]}
+        fallbackFormat="jpg"
+        widths={[400, 600, 800, 1100, 1400]}
+        sizes="(min-width: 900px) 46vw, 100vw"
+        alt="Учениця O2 School за партою в класі, пише в зошиті з англійської"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-top: var(--s-6);
+  }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: [full-start] var(--gutter) [c-start] minmax(0, 1fr) [c-end] var(--gutter) [full-end];
+    align-items: start;
+  }
+  :where(.hero__grid > *) { grid-column: c-start / c-end; min-width: 0; }
+
+  .hero__title {
+    font-size: var(--fs-h1);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    overflow-wrap: break-word;
+    min-width: 0;
+    color: var(--color-text);
+  }
+  /* 390: the 50/50 axis turns horizontal, a short line between the two voices */
+  .hero__axis {
+    display: block;
+    width: var(--s-7);
+    height: var(--axis-w);
+    margin-block: var(--s-4) var(--s-3);
+    background: var(--color-signal);
+  }
+  .hero__echo { font-size: calc(var(--fs-h1) * 0.5); }
+  .hero__lead { margin-top: var(--s-5); display: grid; gap: var(--s-5); }
+  .hero__sub { font-size: var(--fs-17); max-width: 46ch; }
+  .hero__actions { display: grid; gap: var(--s-2); justify-items: start; }
+  .hero__cta { width: 100%; }
+  .hero__phone { display: flex; flex-wrap: nowrap; white-space: nowrap; align-items: center; column-gap: var(--s-2); color: var(--color-muted); }
+  .hero__phone a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .hero__photo {
+    grid-column: full-start / full-end;
+    margin: var(--s-6) 0 0;
+    aspect-ratio: 4 / 5;
+    max-height: 78vh;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+  .hero__photo :global(img) {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: 62% 40%;
+  }
+
+  /* Motion 1: the second voice answers the first (H1 is static, LCP does not wait). */
+  :global(.js) .hero__echo { animation: echo-in 600ms var(--ease-out) 150ms both; }
+  @keyframes echo-in {
+    from { opacity: 0; transform: translateX(calc(var(--shift-echo) * -1)); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .hero__echo { animation: none; }
+  }
+
+  @media (min-width: 600px) {
+    .hero__cta { width: auto; }
+    .hero__actions { grid-auto-flow: column; align-items: center; justify-content: start; gap: var(--s-5); }
+  }
+
+  @media (min-width: 900px) {
+    .hero { padding-top: var(--s-7); }
+    .hero__grid {
+      grid-template-columns:
+        [full-start] minmax(calc(var(--gutter) - var(--col-gap)), 1fr)
+        [c-start] repeat(6, minmax(0, 82px))
+        [axis] repeat(6, minmax(0, 82px))
+        [c-end] minmax(calc(var(--gutter) - var(--col-gap)), 1fr) [full-end];
+      column-gap: var(--col-gap);
+      grid-template-rows: auto auto auto 1fr;
+    }
+    .hero__title { grid-column: c-start / span 9; grid-row: 1; }
+    .hero__axis {
+      grid-column: axis / span 1; grid-row: 2 / -1;
+      width: var(--axis-w); height: auto; align-self: stretch;
+      margin: var(--s-4) 0 calc(var(--hero-overlap) * -1) calc(var(--col-gap) / -2 - var(--axis-w) / 2);
+      position: relative; z-index: 2;
+    }
+    .hero__echo { grid-column: axis / full-end; grid-row: 2; margin-top: var(--s-4); padding-right: var(--s-4); font-size: min(calc(var(--fs-h1) * 0.5), 2.9vw); }
+    .hero__lead { grid-column: c-start / span 5; grid-row: 2 / span 2; margin-top: var(--s-6); align-self: start; }
+    .hero__sub { font-size: var(--fs-21); line-height: 1.5; }
+    .hero__photo {
+      grid-column: axis / full-end; grid-row: 3 / span 2;
+      margin: var(--s-6) 0 calc(var(--hero-overlap) * -1);
+      aspect-ratio: auto;
+      height: var(--hero-photo-h);
+      max-height: none;
+    }
+  }
+</style>

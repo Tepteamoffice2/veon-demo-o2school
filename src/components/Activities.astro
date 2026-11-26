@@ -1,0 +1,53 @@
+---
+import { Picture } from "astro:assets";
+import SectionHead from "./SectionHead.astro";
+import FutureLink from "./FutureLink.astro";
+import camp from "../assets/camp-carpathians.jpg";
+import { FUTURE } from "../data/school";
+// company.business_lines[4], [5]
+---
+<section id="activities" class="activities section" aria-labelledby="activities-title">
+  <div class="container">
+    <SectionHead id="activities" title="Після уроків і на канікулах" echo="After class and on holidays" facing />
+    <div class="act">
+      <figure class="act__photo" data-reveal>
+        <Picture
+          src={camp}
+          formats={["avif", "webp"]}
+        fallbackFormat="jpg"
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 900px) 56vw, 100vw"
+          alt="Діти з табору O2 School сидять на схилі гори з піднятими руками"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption class="muted">Табір O2 School.</figcaption>
+      </figure>
+      <ul class="act__list" role="list" data-reveal style="--reveal-delay:60ms">
+        <li><strong>Понад 15 гуртків</strong><span>робототехніка, програмування, футбол, шахи та інші</span></li>
+        <li><strong>Міські табори</strong><span>на канікулах, у всіх чотирьох локаціях</span></li>
+        <li><strong>Виїзні табори</strong><span>у Карпатах</span></li>
+        <li><strong>Воркшопи</strong></li>
+        <li class="act__more"><FutureLink note={FUTURE}>Гуртки</FutureLink> <FutureLink note={FUTURE}>Табори</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .act { display: grid; gap: var(--s-6); }
+  .act__photo { margin: 0; }
+  .act__photo :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 60%; }
+  .act__photo figcaption { margin-top: var(--s-2); font-size: var(--fs-14); }
+  .act__list { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; }
+  .act__list li { display: grid; gap: var(--s-1); padding-block: var(--s-4); border-top: var(--hairline) solid var(--color-rule); }
+  .act__list strong { font-family: var(--font-display); font-size: var(--fs-21); line-height: 1.25; }
+  .act__list span { color: var(--color-muted); }
+  .act__list .act__more { display: flex; flex-wrap: wrap; gap: var(--s-5); border-top: 0; }
+
+  @media (min-width: 900px) {
+    .act { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: start; }
+    .act__photo { grid-column: 1 / span 6; }
+    .act__list { grid-column: 8 / -1; }
+  }
+</style>

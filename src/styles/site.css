@@ -1,0 +1,141 @@
+/* O2 School: shared site styles (type, buttons, grid, the two voices). Values come from tokens.css only. */
+
+html { color-scheme: light; overflow-x: clip; scrollbar-color: var(--color-muted) var(--color-surface); }
+body { overflow-x: clip; }
+::selection { background: var(--color-navy); color: var(--color-white); }
+body {
+  font-size: var(--fs-17);
+  line-height: 1.6;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin: 0;
+  color: inherit;
+}
+h2 { font-size: var(--fs-h2); line-height: 1.08; letter-spacing: -0.02em; }
+h3 { font-size: var(--fs-21); line-height: 1.25; letter-spacing: -0.01em; }
+p { margin: 0; }
+.container { width: min(100% - 2 * var(--gutter), var(--container)); }
+.measure { max-width: 64ch; }
+.muted { color: var(--color-muted); }
+
+/* Focus: crimson ring on paper, pink ring on navy (concept 8.3). */
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; transition: none; }
+.on-navy :focus-visible { outline-color: var(--color-on-navy-accent); }
+
+/* Text links */
+.link {
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.link:hover { color: var(--color-text); }
+.on-navy .link { color: var(--color-on-navy-accent); }
+.on-navy .link:hover { color: var(--color-white); }
+
+/* Buttons: pill (the "O" of O2), 52px, Onest 700, sentence case. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: var(--btn-h);
+  padding: 0 var(--s-5);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-accent);
+  font-family: var(--font-body); font-weight: 700; font-size: var(--fs-17); line-height: 1.2;
+  text-decoration: none; text-align: center; white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.btn:active { transform: scale(.98); }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-accent-strong); border-color: var(--color-accent-strong); }
+.btn--outline { background: transparent; color: var(--color-accent-strong); }
+.btn--outline:hover { background: var(--color-accent-strong); border-color: var(--color-accent-strong); color: var(--color-accent-ink); }
+.btn--block { width: 100%; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; transform: none; }
+.on-navy .btn--outline { color: var(--color-on-navy-accent); border-color: var(--color-on-navy-accent); }
+.on-navy .btn--outline:hover { background: var(--color-on-navy-accent); color: var(--color-navy); }
+
+/* The English echo: same display face, light weight, slanted, half the size. */
+.echo {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-variation-settings: "slnt" var(--slant-echo);
+  font-size: calc(var(--fs-h2) * 0.5);
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: var(--color-muted);
+}
+.on-navy .echo { color: var(--color-on-navy-accent); }
+
+/* Sections */
+.section { padding-block: var(--section-gap); }
+.on-navy { background: var(--color-navy); color: var(--color-white); }
+
+/* Section head: H2 left, echo starting at the 50/50 axis on wide screens. */
+.shead { display: grid; gap: var(--s-3); margin-bottom: var(--s-6); }
+.shead__title { max-width: 18ch; }
+@media (min-width: 900px) {
+  .shead {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--col-gap);
+    row-gap: var(--s-3);
+    margin-bottom: var(--s-7);
+  }
+  .shead__title { grid-column: 1 / span 9; max-width: none; }
+  .shead__echo { grid-column: 7 / -1; }
+  .shead--facing { align-items: end; position: relative; }
+  .shead--facing .shead__title { grid-column: 1 / span 6; grid-row: 1; }
+  .shead--facing .shead__echo { grid-column: 7 / -1; grid-row: 1; padding-left: var(--s-2); font-size: calc(var(--fs-h2) * 0.62); line-height: 1.15; }
+  .shead--facing::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - var(--axis-w) / 2);
+    width: var(--axis-w); background: var(--color-rule);
+  }
+  .on-navy .shead--facing::after { background: var(--color-on-navy-accent); }
+}
+
+/* 12-column grid helper */
+.grid12 { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6) var(--col-gap); }
+@media (min-width: 900px) {
+  .grid12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+
+/* FutureLink (base component), restyled: dotted underline + note "Розділ у розробці". */
+.future-link {
+  min-height: var(--tap);
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  border-radius: var(--radius);
+}
+.future-link:hover { text-decoration-color: currentColor; }
+.future-link__note[aria-hidden="true"] {
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--fs-14);
+  font-variation-settings: normal;
+  letter-spacing: 0;
+}
+.on-navy .future-link__note[aria-hidden="true"] { background: var(--color-bg); color: var(--color-text); }
+
+/* Reveal: one rule for the whole page (concept 8.8 #2): opacity + 8px. */
+[data-reveal] { transition-duration: var(--dur); }
+.js [data-reveal]:not(.is-visible) { transform: translateY(var(--shift-reveal)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .icon-btn:active { transform: none; }
+}
+
+/* Phones: the FutureLink note opens from the left edge of its link, never past the screen. */
+@media (max-width: 599px) {
+  .future-link__note[aria-hidden="true"] { left: 0; transform: translateY(-4px); }
+  .future-link:hover .future-link__note, .future-link:focus-visible .future-link__note { transform: translateY(0); }
+}

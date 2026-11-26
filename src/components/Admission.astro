@@ -1,0 +1,88 @@
+---
+import SectionHead from "./SectionHead.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, FUTURE } from "../data/school";
+// The four admission steps from the client's homepage (step 1 without the form and messenger the demo does not have).
+const steps = [
+  { t: "Зв'яжіться з нами", d: "Зателефонуйте або напишіть на пошту. Адміністратор відповість на всі ваші запитання." },
+  { t: "Завітайте до школи", d: "Екскурсія школою: познайомтеся з вчителями, подивіться класи, майданчики й атмосферу навчання." },
+  { t: "Знайомство дитини", d: "Дитина проведе пробний день у групі або класі, познайомиться з однолітками та вчителями." },
+  { t: "Оформлення документів", d: "Підписуємо договір, оформлюємо документи і вітаємо вас у родині O2 School." },
+];
+---
+<section id="admission" class="admission on-navy section" aria-labelledby="admission-title" data-rec="R-002">
+  <div class="container">
+    <SectionHead id="admission" title="Записатися на екскурсію" echo="Book a school visit in four steps" tone="navy" facing />
+
+    <div class="adm">
+      <ol class="adm__steps" role="list">
+        {steps.map((s, i) => (
+          <li data-reveal style={`--reveal-delay:${i * 60}ms`}>
+            <span class="adm__n" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="adm__call" data-reveal>
+        <p class="adm__lead">Подзвоніть, щоб обрати день екскурсії</p>
+        <a class="adm__phone" href={contacts.phoneHref}>
+          <span class="visually-hidden">Подзвонити: </span><span>067 990</span> <span>50 50</span>
+        </a>
+        <p class="adm__hours">{contacts.hours}</p>
+        <p class="adm__mail">або напишіть: <a class="link" href={`mailto:${contacts.email}`}>{contacts.email}</a></p>
+        <p class="adm__docs"><FutureLink note={FUTURE}>Документи для вступу</FutureLink></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .adm { display: grid; gap: var(--s-7); }
+  .adm__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: none; }
+  .adm__steps li {
+    display: grid; grid-template-columns: var(--s-6) minmax(0, 1fr); gap: var(--s-4);
+    padding-block: var(--s-5);
+    border-top: var(--hairline) solid var(--color-rule-on-navy);
+  }
+  .adm__n {
+    font-family: var(--font-display); font-weight: 300;
+    font-size: var(--fs-34); line-height: 1;
+    color: var(--color-on-navy-accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .adm__steps h3 { margin-bottom: var(--s-2); }
+  .adm__steps p { max-width: 48ch; }
+
+  .adm__call { display: grid; gap: var(--s-3); align-content: start; }
+  .adm__lead { font-weight: 700; font-size: var(--fs-21); }
+  .adm__phone {
+    display: flex; flex-wrap: wrap; column-gap: .25em;
+    font-family: var(--font-display); font-weight: 700;
+    font-size: var(--fs-phone); line-height: 1; letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-white);
+    text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .12em;
+    text-decoration-color: var(--color-on-navy-accent);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .adm__phone > span:not(.visually-hidden) { white-space: nowrap; }
+  .adm__phone:hover { color: var(--color-on-navy-accent); }
+  .adm__phone:active { transform: scale(.99); }
+  .adm__hours { font-weight: 700; font-size: var(--fs-21); }
+  .adm__mail a { display: inline-flex; align-items: center; min-height: var(--tap); overflow-wrap: anywhere; }
+
+  @media (min-width: 900px) {
+    .adm { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: start; }
+    .adm__steps { grid-column: 1 / span 6; }
+    .adm__call { grid-column: 7 / -1; position: sticky; top: calc(var(--header-h) + var(--s-6)); }
+    /* one line on wide screens: the number fits the right half of the axis */
+    .adm__phone { flex-wrap: nowrap; font-size: min(var(--fs-phone), 5vw); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .adm__phone:active { transform: none; }
+  }
+</style>

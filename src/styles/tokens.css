@@ -1,0 +1,140 @@
+/* Hallmark · shape: typographic hero on a 12-col grid with a 50/50 axis · genre: modern-minimal · theme: custom · job: book · idea: "O2 — двійка: дві програми, дві мови, два наставники; сторінка говорить двома голосами від осі 50/50" · vibe: "ясна, двоголоса, впевнена, світла, шкільна без дитячості"
+ * paper: #F5F4F8 · accent: #CE3652 · display: Geologica · body: Onest · hero: типографський H1 на всю ширину, англійське ехо від центральної осі, одне фото класу праворуч унизу, кнопка і телефон · nav: один рядок з 5 якорями, телефоном і кнопкою · footer: синє поле з 4 адресами · imagery: client photos · signature: два голоси — український заголовок і англійське ехо біля осі 50/50
+ * axes: light/geometric-sans/chromatic-red · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E (imagery), only three real client photos are available; the rest is carried by type, the axis and the navy field instead of stock */
+/* Hallmark · waive 72 · details.loc__discounts bottom -314px · the measured text is the collapsed content of a closed <details>; open, it sits inside the padded panel */
+/* Hallmark · waive 77 · section.trust 44% wide · concept.md 8.1 asks for a thin trust strip; the right half is taken by the hero photo that runs down into it */
+/* Hallmark · waive 44a · hero content 64px above, 49px below at 1440 · the first screen is hero + trust together: concept.md 5 runs the class photo and the axis down into the trust strip, which fills the lower left of the fold */
+/* Hallmark · waive 44c · hero ends at 575px of 900 · same composition: the photo and the axis continue past the fold over the trust strip, the screen is filled by H1, photo, CTA and the licence marks */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+
+@font-face {
+  font-family: "Geologica";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../assets/fonts/geologica-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Geologica";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../assets/fonts/geologica-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/onest-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/onest-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Metric fallbacks: keep line boxes close while the woff2 loads (CLS). */
+@font-face {
+  font-family: "Geologica Fallback";
+  src: local("Arial");
+  size-adjust: 104%;
+  ascent-override: 92%;
+  descent-override: 24%;
+}
+@font-face {
+  font-family: "Onest Fallback";
+  src: local("Arial");
+  size-adjust: 101%;
+  ascent-override: 96%;
+  descent-override: 25%;
+}
+
+:root {
+  /* colour */
+  --color-bg: #F5F4F8;          /* paper */
+  --color-text: #1D1C3B;        /* ink */
+  --color-muted: #5A5975;       /* secondary text */
+  --color-surface: #E9E7F0;     /* well */
+  --color-navy: #2C2B5E;        /* brand navy field */
+  --color-accent: #CE3652;      /* brand crimson: buttons */
+  --color-accent-strong: #B32A44; /* hover, text links */
+  --color-signal: #EC1C23;      /* brand red: axis and prices >= 24px bold only */
+  --color-on-navy-accent: #FFB4C0; /* accent, links and focus on navy */
+  --color-white: #FCFBFF;       /* near-white tinted to the navy hue: text on buttons and navy only */
+  --color-accent-ink: var(--color-white); /* text on crimson fills */
+  --color-rule: color-mix(in srgb, var(--color-text) 16%, transparent);
+  --color-rule-on-navy: color-mix(in srgb, var(--color-white) 22%, transparent);
+
+  /* type */
+  --font-display: "Geologica", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "Onest", "Onest Fallback", system-ui, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-15: 0.9375rem;
+  --fs-17: 1.0625rem;
+  --fs-21: 1.3125rem;
+  --fs-27: 1.6875rem;
+  --fs-34: 2.125rem;
+  --fs-h1: clamp(2.6rem, 1.2rem + 5.4vw, 5.5rem);
+  --fs-h2: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --fs-figure: clamp(4rem, 12vw, 10rem);
+  --fs-phone: clamp(3rem, 1.6rem + 6vw, 7rem);
+  --slant-echo: -10;
+
+  /* space: 4 8 12 16 24 40 64 96 144 */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 40px;
+  --s-7: 64px;
+  --s-8: 96px;
+  --s-9: 144px;
+  --section-gap: var(--s-7);
+  --gutter: clamp(20px, 5vw, 80px);
+  --col-gap: 24px;
+  --space: var(--gutter);
+  --container: 1240px;
+  --header-h: 64px;
+  --bar-h: 64px;
+  --tap: 44px;
+  --btn-h: 52px;
+
+  /* shape */
+  --radius: 6px;
+  --radius-pill: 999px;
+  --hairline: 1px;
+  --axis-w: 2px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 560ms;
+  --dur-fast: 120ms;
+  --dur-mid: 220ms;
+  --dur-exit: 160ms;
+  --shift-echo: 12px;
+  --shift-reveal: 8px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --section-gap: var(--s-8);
+    --header-h: 72px;
+  }
+}
+@media (min-width: 900px) {
+  :root {
+    --hero-photo-h: clamp(500px, 46vw, 660px);
+    --hero-overlap: calc(var(--hero-photo-h) - 150px); /* how far the hero photo and the axis run down into the trust strip */
+  }
+}
+@media (max-width: 599px) {
+  :root { --shift-echo: 8px; }
+}

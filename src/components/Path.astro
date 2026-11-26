@@ -1,0 +1,95 @@
+---
+import SectionHead from "./SectionHead.astro";
+import FutureLink from "./FutureLink.astro";
+import { FUTURE } from "../data/school";
+
+// company.business_lines, C-007, C-008, products_services[7]
+const stations = [
+  { key: "kids", name: "Садок O2 Kids", age: "1,5–6 років", text: "Групи від ясельної до підготовчої: англійська з носієм, STEM." },
+  { key: "pre", name: "Дошкілля", age: "4–6 років", text: "Білінгвальна програма і підготовка до школи." },
+  { key: "primary", name: "Початкова школа", age: "1–4 клас", text: "НУШ і Cambridge Primary, повний день до 19:00." },
+  { key: "middle", name: "Середня школа", age: "5–9 клас", text: "НУШ і Cambridge Lower Secondary, Checkpoint-тести." },
+  { key: "lyceum", name: "O2 Lyceum", age: "10–11 клас", text: "Лише на Лемківській 15. Державний атестат, Cambridge, підготовка до НМТ. Уроки 08:30–16:00, консультації 16:00–18:30." },
+];
+---
+<section id="path" class="path section" aria-labelledby="path-title" data-rec="R-003">
+  <div class="container">
+    <SectionHead id="path" title="Від садка до ліцею в одній мережі" echo="From nursery to lyceum, one path" />
+
+    <ol class="path__line" role="list">
+      {stations.map((s, i) => (
+        <li class:list={["station", `station--${s.key}`]} data-reveal style={`--reveal-delay:${i * 60}ms`}>
+          <span class="station__track" aria-hidden="true"></span>
+          <p class="station__age">{s.age}</p>
+          <h3 class="station__name"><FutureLink note={FUTURE}>{s.name}</FutureLink></h3>
+          <p class="station__text">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="path__note muted">Вік садка (1,5–6 років) і дошкілля (4–6 років) перетинається: що краще для вашої дитини, підкажуть на екскурсії або телефоном.</p>
+  </div>
+</section>
+
+<style>
+  .path__line {
+    list-style: none; margin: 0; padding: 0 0 0 var(--s-5);
+    position: relative;
+    display: grid; gap: var(--s-6);
+  }
+  /* 390: the age line is vertical */
+  .path__line::before {
+    content: ""; position: absolute; left: 0; top: var(--s-2); bottom: var(--s-2);
+    width: var(--axis-w); background: var(--color-navy);
+  }
+  .station { position: relative; display: grid; gap: var(--s-1); align-content: start; }
+  .station__track {
+    position: absolute; left: calc(var(--s-5) * -1 - 5px); top: 10px;
+    width: 12px; height: 12px; border-radius: var(--radius-pill);
+    background: var(--color-bg); border: 2px solid var(--color-navy);
+  }
+  .station--lyceum .station__track { background: var(--color-navy); }
+  .station__age {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: var(--fs-27); line-height: 1.15; font-variant-numeric: tabular-nums;
+    color: var(--color-text);
+  }
+  .station__name { font-family: var(--font-body); font-size: var(--fs-17); }
+  .station__name :global(.future-link) { min-height: var(--tap); }
+  .station__text { color: var(--color-muted); max-width: 34ch; }
+  .path__note { margin-top: var(--s-6); font-size: var(--fs-15); max-width: 60ch; }
+
+  /* underline grows on hover (concept 8.8 #4) */
+  .station__name :global(.future-link) { text-decoration: none; position: relative; }
+  .station__name :global(.future-link)::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px;
+    background: currentColor; opacity: .45;
+    transform: scaleX(.35); transform-origin: left center;
+    transition: transform var(--dur-mid) var(--ease-out), opacity var(--dur-mid) var(--ease-out);
+  }
+  .station__name :global(.future-link:hover)::after,
+  .station__name :global(.future-link:focus-visible)::after { transform: scaleX(1); opacity: 1; }
+
+  @media (min-width: 1024px) {
+    /* one horizontal line, five stations in a row (nursery and preschool overlap in age: see the note under the line) */
+    .path__line {
+      padding: 0;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      column-gap: var(--col-gap);
+    }
+    .path__line::before {
+      left: 0; right: 0; top: 0; bottom: auto;
+      width: auto; height: var(--axis-w);
+    }
+    .station { padding-top: var(--s-6); }
+    .station__track {
+      left: 0; top: -7px;
+      width: var(--axis-w); height: 16px;
+      border: 0; border-radius: 0;
+      background: var(--color-navy);
+    }
+    .station--lyceum .station__track { width: var(--s-2); left: calc(var(--s-2) * -0.5 + 1px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .station__name :global(.future-link)::after { transition: none; }
+  }
+</style>

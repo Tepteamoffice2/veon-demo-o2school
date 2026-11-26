@@ -1,0 +1,16 @@
+---
+// Client logo (logo.svg from the client's site), form unchanged; colour follows currentColor.
+import raw from "../assets/logo-o2.svg?raw";
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+const svg = raw
+  .replace(/<\?xml[^>]*>\s*/, "")
+  .replace(/<defs>[\s\S]*?<\/defs>/, "")
+  .replace(/\sclass="cls-1"/g, "")
+  .replace(/<svg[^>]*viewBox="([^"]+)"[^>]*>/, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="$1" fill="currentColor" aria-hidden="true" focusable="false">');
+---
+<span class:list={["logo", cls]} set:html={svg} />
+<style>
+  .logo { display: inline-flex; color: inherit; }
+  .logo :global(svg) { width: 100%; height: auto; }
+</style>

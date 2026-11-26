@@ -1,0 +1,10 @@
+---
+// Two voices: Ukrainian H2 and its English echo, which starts at the 50/50 axis on wide screens.
+interface Props { title: string; echo: string; id: string; tone?: "paper" | "navy"; facing?: boolean }
+// facing: the title keeps to the left half and the echo answers on the same line, right of the axis
+const { title, echo, id, tone = "paper", facing = false } = Astro.props;
+---
+<header class:list={["shead", `shead--${tone}`, facing && "shead--facing"]}>
+  <h2 id={`${id}-title`} class="shead__title" data-reveal>{title}</h2>
+  <p class="shead__echo echo" lang="en" data-reveal style="--reveal-delay:60ms">{echo}</p>
+</header>

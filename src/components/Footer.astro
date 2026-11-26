@@ -1,0 +1,92 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, socials, locations, mapHref, FUTURE } from "../data/school";
+const future = ["Гуртки", "Табори", "Блог", "Про школу", "Політика конфіденційності"];
+---
+<footer id="contacts" class="footer on-navy" aria-labelledby="contacts-title" data-rec="R-019,S-R101">
+  <div class="container">
+    <div class="footer__head">
+      <h2 id="contacts-title" class="footer__title">Контакти</h2>
+      <p class="echo" lang="en">Contacts</p>
+    </div>
+
+    <div class="footer__grid">
+      <ul class="footer__addresses" role="list">
+        {locations.map((l) => (
+          <li>
+            <h3>{l.street}</h3>
+            <p>{l.city}</p>
+            <a class="link" href={mapHref(l)} target="_blank" rel="noopener noreferrer">Карта<span class="visually-hidden">: {l.street}, {l.city}</span></a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="footer__reach">
+        <p><a class="footer__phone" href={contacts.phoneHref}>{contacts.phoneFull}</a></p>
+        <p><a class="link footer__mail" href={`mailto:${contacts.email}`}>{contacts.email}</a></p>
+        <p>{contacts.hours}</p>
+        <ul class="footer__social" role="list" aria-label="Соцмережі O2 School">
+          {socials.map((s) => (
+            <li><a class="link" href={s.href} target="_blank" rel="noopener noreferrer">{s.name}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <nav class="footer__future" aria-label="Розділи сайту">
+        <ul role="list">
+          {future.map((f) => <li><FutureLink note={FUTURE}>{f}</FutureLink></li>)}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer__base">
+      <a class="footer__logo" href="#top" aria-label="O2 School, на початок сторінки"><Logo /></a>
+      <p>© O2 School, 2019–2026</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: var(--s-7) calc(var(--s-6) + var(--bar-h));
+    border-top: var(--hairline) solid var(--color-rule-on-navy);
+  }
+  .footer__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-6); }
+  .footer__head .echo { font-size: var(--fs-21); }
+  .footer__grid { display: grid; gap: var(--s-6); }
+  .footer__addresses { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
+  .footer__addresses li { display: grid; gap: var(--s-1); align-content: start; }
+  .footer__addresses h3 { font-family: var(--font-body); font-size: var(--fs-17); }
+  .footer__addresses a, .footer__social a, .footer__mail { display: inline-flex; align-items: center; min-height: var(--tap); }
+  .footer__reach { display: grid; gap: var(--s-1); align-content: start; }
+  .footer__phone {
+    display: inline-flex; align-items: center; min-height: var(--tap);
+    font-family: var(--font-display); font-weight: 700; font-size: var(--fs-27);
+    color: var(--color-white); text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .footer__phone:hover { color: var(--color-on-navy-accent); text-decoration: underline; text-underline-offset: 6px; }
+  .footer__social { list-style: none; margin: var(--s-3) 0 0; padding: 0; display: flex; flex-wrap: wrap; column-gap: var(--s-5); }
+  .footer__future ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .footer__base {
+    margin-top: var(--s-7); padding-top: var(--s-5);
+    border-top: var(--hairline) solid var(--color-rule-on-navy);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4);
+    font-size: var(--fs-15);
+  }
+  .footer__logo { display: inline-flex; align-items: center; width: 132px; min-height: var(--tap); color: var(--color-white); }
+
+  @media (min-width: 600px) {
+    .footer__addresses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 900px) {
+    .footer { padding-bottom: var(--s-6); }
+    .footer__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: baseline; }
+    .footer__title { grid-column: 1 / span 6; }
+    .footer__head .echo { grid-column: 7 / -1; }
+    .footer__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+    .footer__addresses { grid-column: 1 / span 6; }
+    .footer__reach { grid-column: 7 / span 3; }
+    .footer__future { grid-column: 10 / -1; }
+  }
+</style>

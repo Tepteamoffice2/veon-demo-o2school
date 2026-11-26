@@ -1,0 +1,230 @@
+---
+import { Picture } from "astro:assets";
+import SectionHead from "./SectionHead.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import building from "../assets/building.webp";
+import { locations, mapHref, discounts, paymentRule, contacts, FUTURE } from "../data/school";
+---
+<section id="locations" class="locations section" aria-labelledby="locations-title" data-rec="R-007">
+  <div class="container">
+    <SectionHead id="locations" title="Чотири адреси, у кожної своя ціна" echo="Four addresses, each with its own fee" />
+
+    <div class="loc" data-tabs>
+      <div class="loc__tabs" role="tablist" aria-label="Оберіть локацію">
+        {locations.map((l, i) => (
+          <button
+            class="loc__tab" type="button" role="tab"
+            id={`tab-${l.id}`} aria-controls={`panel-${l.id}`}
+            aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}
+          >
+            {l.tab}
+          </button>
+        ))}
+      </div>
+
+      <div class="loc__panels">
+        {locations.map((l, i) => (
+          <article
+            class="loc__panel" id={`panel-${l.id}`} role="tabpanel" aria-labelledby={`tab-${l.id}`}
+            data-active={i === 0 ? "true" : "false"} tabindex="0"
+          >
+            <div class="loc__where">
+              <h3 class="loc__street">{l.street}</h3>
+              <p class="loc__city">{l.city}</p>
+              <p class="loc__map">
+                <a class="link" href={mapHref(l)} target="_blank" rel="noopener noreferrer">
+                  <Icon name="pin" size={18} />Відкрити на карті<span class="visually-hidden">: {l.street}, {l.city}</span>
+                </a>
+              </p>
+              {l.lyceum && <p class="loc__lyceum">Ліцей O2 Lyceum (10–11 клас) працює лише за цією адресою.</p>}
+              <p class="loc__more"><FutureLink note={FUTURE}>Детальніше про локацію</FutureLink></p>
+            </div>
+
+            <div class="loc__price">
+              <p class="loc__label">Школа, {l.grades}</p>
+              <p class="loc__big"><span class="loc__amount">{l.school}</span> <span class="loc__per">/ міс</span></p>
+              {l.meals && <p class="loc__meals">+ {l.meals} / міс харчування</p>}
+              {l.others.length > 0 && (
+                <dl class="loc__others">
+                  {l.others.map((o) => <div><dt>{o.label}</dt><dd>{o.value} / міс</dd></div>)}
+                </dl>
+              )}
+              {l.othersNote && <p class="loc__others-note">{l.othersNote}</p>}
+              <p class="loc__rule">{paymentRule}</p>
+              <a class="btn btn--primary loc__call" href={contacts.phoneHref} data-rec="R-002">
+                <Icon name="phone" size={20} />Подзвонити<span class="loc__callnum"> {contacts.phoneShort}</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="loc__after">
+      <details class="loc__discounts">
+        <summary>Знижки і умови оплати</summary>
+        <ul>
+          {discounts.map((d) => <li>{d}</li>)}
+        </ul>
+        <p>{paymentRule}</p>
+        <p><FutureLink note={FUTURE}>Усі умови оплати</FutureLink></p>
+      </details>
+      <p class="loc__include muted">Що входить у день: <a class="link" href="#day">повний день, 08:30–19:00</a>.</p>
+    </div>
+
+    <figure class="loc__photo">
+      <Picture
+        src={building}
+        formats={["avif", "webp"]}
+        fallbackFormat="jpg"
+        widths={[480, 800, 1200, 1600]}
+        sizes="(min-width: 1240px) 1240px, 100vw"
+        alt="Корпус O2 School з жовтим фасадом"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption class="muted">Один із корпусів O2 School.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  // Tabs: click, arrows, Home/End. Without JS all four panels are listed one after another.
+  const root = document.querySelector<HTMLElement>("[data-tabs]");
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[role=tab]")];
+    const panels = [...root.querySelectorAll<HTMLElement>("[role=tabpanel]")];
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, k) => {
+        const on = k === i;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[k].dataset.active = String(on);
+        panels[k].toggleAttribute("inert", !on);
+      });
+      if (focus) tabs[i].focus();
+    };
+    root.classList.add("is-tabs");
+    select(0);
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(i));
+      t.addEventListener("keydown", (e) => {
+        const n = tabs.length;
+        let j = -1;
+        if (e.key === "ArrowRight") j = (i + 1) % n;
+        else if (e.key === "ArrowLeft") j = (i - 1 + n) % n;
+        else if (e.key === "Home") j = 0;
+        else if (e.key === "End") j = n - 1;
+        if (j >= 0) { e.preventDefault(); select(j, true); }
+      });
+    });
+  }
+</script>
+
+<style>
+  /* Without JS: tabs hidden, four panels in a column. */
+  .loc__tabs { display: none; }
+  .loc__panels { display: grid; gap: var(--s-6); }
+  .loc__panel {
+    display: grid; gap: var(--s-5);
+    padding-top: var(--s-5);
+    border-top: 2px solid var(--color-navy);
+  }
+  .loc__panel:focus-visible { outline-offset: 6px; }
+
+  /* With JS: a tab row; panels stack in one grid cell so the height is reserved (CLS 0) and crossfade. */
+  :global(.js) .loc.is-tabs .loc__tabs {
+    display: flex; flex-wrap: wrap; gap: var(--s-2);
+    padding: var(--s-1) 0 var(--s-3);
+  }
+  :global(.js) .loc.is-tabs .loc__panel {
+    grid-area: 1 / 1;
+    transition: opacity var(--dur-mid) var(--ease-out), visibility 0s linear var(--dur-mid);
+  }
+  :global(.js) .loc.is-tabs .loc__panel[data-active="false"] { opacity: 0; visibility: hidden; }
+  :global(.js) .loc.is-tabs .loc__panel[data-active="true"] { opacity: 1; visibility: visible; transition-delay: 0s; }
+
+  .loc__tab {
+    flex: none;
+    min-height: var(--tap); padding: 0 var(--s-4);
+    border: var(--hairline) solid var(--color-muted);
+    border-radius: var(--radius-pill);
+    background: transparent; color: var(--color-text);
+    font: inherit; font-size: var(--fs-15); font-weight: 700; white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .loc__tab:hover { border-color: var(--color-navy); background: var(--color-surface); }
+  .loc__tab:active { transform: scale(.98); }
+  .loc__tab[aria-selected="true"] { background: var(--color-navy); border-color: var(--color-navy); color: var(--color-white); }
+
+  .loc__where { display: grid; gap: var(--s-2); align-content: start; }
+  .loc__street { font-size: var(--fs-27); }
+  .loc__city { color: var(--color-muted); }
+  .loc__map a { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--tap); }
+  .loc__map :global(.icon) { flex: none; }
+  .loc__lyceum { font-weight: 700; max-width: 36ch; }
+
+  .loc__price { display: grid; gap: var(--s-2); align-content: start; }
+  .loc__label { font-weight: 700; }
+  .loc__big { display: flex; align-items: baseline; gap: var(--s-2); flex-wrap: wrap; }
+  .loc__amount {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(3.5rem, 2.4rem + 4vw, 6rem); line-height: 1; letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-signal);
+  }
+  .loc__per { font-weight: 700; font-size: var(--fs-21); }
+  .loc__meals { font-weight: 700; font-size: var(--fs-21); }
+  .loc__others { margin: var(--s-3) 0 0; }
+  .loc__others div {
+    display: flex; justify-content: space-between; gap: var(--s-4);
+    padding-block: var(--s-3);
+    border-top: var(--hairline) solid var(--color-rule);
+  }
+  .loc__others-note { margin-top: var(--s-3); padding-block: var(--s-3); border-top: var(--hairline) solid var(--color-rule); }
+  .loc__others dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .loc__rule { font-size: var(--fs-15); color: var(--color-muted); max-width: 52ch; }
+  .loc__call { margin-top: var(--s-3); justify-self: start; }
+  @media (max-width: 359px) { .loc__callnum { display: none; } }
+  .loc__call :global(.icon) { flex: none; }
+
+  .loc__after { margin-top: var(--s-6); display: grid; gap: var(--s-4); }
+  .loc__discounts { background: var(--color-surface); border-radius: var(--radius); }
+  .loc__discounts summary {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+    min-height: var(--btn-h); padding: 0 var(--s-5);
+    font-weight: 700; cursor: pointer; list-style: none;
+    border-radius: var(--radius);
+  }
+  .loc__discounts summary::-webkit-details-marker { display: none; }
+  .loc__discounts summary::after {
+    content: "+"; font-family: var(--font-display); font-size: var(--fs-27); font-weight: 300; line-height: 1;
+    transition: transform var(--dur-mid) var(--ease-out);
+  }
+  .loc__discounts summary:hover { color: var(--color-accent-strong); }
+  .loc__discounts[open] summary::after { transform: rotate(45deg); }
+  .loc__discounts > :not(summary) { margin: 0 var(--s-5); }
+  .loc__discounts ul { padding-left: var(--s-5); display: grid; gap: var(--s-2); }
+  .loc__discounts > p { margin-top: var(--s-4); color: var(--color-muted); }
+  .loc__discounts > p:last-child { margin-bottom: var(--s-4); }
+  .loc__include { font-size: var(--fs-15); }
+
+  .loc__photo { margin: var(--s-7) 0 0; }
+  .loc__photo :global(img) { width: 100%; height: auto; aspect-ratio: 21 / 10; object-fit: cover; }
+  .loc__photo figcaption { margin-top: var(--s-2); font-size: var(--fs-14); }
+
+  @media (min-width: 900px) {
+    .loc__panel { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); padding-top: var(--s-6); }
+    .loc__where { grid-column: 1 / span 5; }
+    .loc__price { grid-column: 7 / -1; }
+    .loc__after { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: start; }
+    .loc__discounts { grid-column: 7 / -1; grid-row: 1; }
+    .loc__include { grid-column: 1 / span 5; grid-row: 1; align-self: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .loc.is-tabs .loc__panel { transition: none; }
+    .loc__discounts summary::after { transition: none; }
+  }
+</style>

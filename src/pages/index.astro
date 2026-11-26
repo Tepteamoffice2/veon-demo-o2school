@@ -1,0 +1,53 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Trust from "../components/Trust.astro";
+import Program from "../components/Program.astro";
+import Path from "../components/Path.astro";
+import Day from "../components/Day.astro";
+import Locations from "../components/Locations.astro";
+import Activities from "../components/Activities.astro";
+import Admission from "../components/Admission.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { contacts, socials, locations } from "../data/school";
+
+const title = "O2 School — білінгвальна школа повного дня у Львові | НУШ + Cambridge";
+const description = "Ліцензована школа повного дня 08:30–19:00: НУШ і Cambridge, половина занять англійською. Садок, дошкілля, 1–9 класи, ліцей. 4 локації у Львові та Винниках.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "School",
+  name: "O2 School",
+  description,
+  telephone: contacts.phoneFull.replace(/\s/g, ""),
+  email: contacts.email,
+  sameAs: socials.map((s) => s.href),
+  openingHours: "Mo-Fr 08:30-19:00",
+  location: locations.map((l) => ({
+    "@type": "Place",
+    name: `O2 School, ${l.street}`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: l.street,
+      addressLocality: l.city,
+      addressCountry: "UA",
+    },
+  })),
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Trust />
+  <Program />
+  <Path />
+  <Day />
+  <Locations />
+  <Activities />
+  <Admission />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>

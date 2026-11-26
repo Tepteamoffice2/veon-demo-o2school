@@ -1,0 +1,72 @@
+---
+import Icon from "./Icon.astro";
+import { contacts } from "../data/school";
+---
+<div class="mbar" data-mbar data-rec="R-006">
+  <a class="mbar__btn mbar__btn--call" href={contacts.phoneHref}><Icon name="phone" size={20} />Подзвонити</a>
+  <a class="mbar__btn mbar__btn--visit" href="#admission">Екскурсія</a>
+</div>
+
+<script>
+  // Phone only: the bar comes in after the hero and leaves at the admission block and the footer.
+  const bar = document.querySelector<HTMLElement>("[data-mbar]");
+  const hero = document.getElementById("hero");
+  const ends = ["admission", "contacts"].map((id) => document.getElementById(id)).filter((x): x is HTMLElement => !!x);
+  if (bar && hero && "IntersectionObserver" in window) {
+    bar.classList.add("is-managed");
+    const state = new Map<Element, boolean>();
+    const update = () => {
+      const show = !state.get(hero) && !ends.some((e) => state.get(e));
+      bar.classList.toggle("is-on", show);
+      bar.toggleAttribute("inert", !show);
+    };
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) state.set(e.target, e.isIntersecting);
+      update();
+    }, { threshold: 0 });
+    [hero, ...ends].forEach((el) => io.observe(el));
+    update();
+  }
+</script>
+
+<style>
+  .mbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2);
+    min-height: var(--bar-h);
+    padding: var(--s-2) var(--gutter) calc(var(--s-2) + env(safe-area-inset-bottom, 0px));
+    background: var(--color-bg);
+    border-top: var(--hairline) solid var(--color-rule);
+  }
+  /* Visible by default (no script); the script takes over and shows it only between the hero and the admission block. */
+  :global(.js) .mbar.is-managed {
+    transform: translateY(110%);
+    visibility: hidden;
+    transition: transform var(--dur-exit) var(--ease-out), visibility 0s linear var(--dur-exit);
+  }
+  :global(.js) .mbar.is-managed.is-on {
+    transform: translateY(0);
+    visibility: visible;
+    transition: transform var(--dur-mid) var(--ease-out), visibility 0s;
+  }
+  .mbar__btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+    min-height: 48px; border-radius: var(--radius-pill);
+    font-weight: 700; text-decoration: none;
+    border: 2px solid var(--color-accent);
+    transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .mbar__btn:active { transform: scale(.98); }
+  .mbar__btn--call { background: var(--color-accent); color: var(--color-accent-ink); }
+  .mbar__btn--call:hover { background: var(--color-accent-strong); }
+  .mbar__btn--visit { color: var(--color-accent-strong); background: transparent; }
+  .mbar__btn--visit:hover { background: var(--color-surface); }
+
+  @media (min-width: 900px) {
+    .mbar { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .mbar.is-managed, :global(.js) .mbar.is-managed.is-on { transition: none; }
+    .mbar__btn:active { transform: none; }
+  }
+</style>

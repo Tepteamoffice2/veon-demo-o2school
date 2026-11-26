@@ -1,0 +1,106 @@
+---
+import SectionHead from "./SectionHead.astro";
+import FutureLink from "./FutureLink.astro";
+import { FUTURE } from "../data/school";
+---
+<section id="program" class="program on-navy section" aria-labelledby="program-title" data-rec="R-003">
+  <div class="container">
+    <SectionHead id="program" title="Половина уроків — англійською" echo="Half of every school day in English" tone="navy" />
+
+    <div class="program__split">
+      <span class="program__axis" aria-hidden="true"></span>
+
+      <article class="program__half program__half--ua" data-reveal>
+        <h3 class="program__name">НУШ</h3>
+        <p class="program__kind">Державний стандарт Нової української школи</p>
+        <dl class="program__levels">
+          <div><dt>Мова</dt><dd>Українська, половина дня</dd></div>
+          <div><dt>Школа</dt><dd>1–9 клас</dd></div>
+          <div><dt>Ліцей</dt><dd>10–11 клас, державний атестат</dd></div>
+          <div><dt>Підхід</dt><dd><span lang="en">STEM</span></dd></div>
+        </dl>
+        <p class="program__more"><FutureLink note={FUTURE}>Програма НУШ</FutureLink></p>
+      </article>
+
+      <p class="program__pair" data-reveal style="--reveal-delay:60ms">
+        <span class="program__two">2</span>
+        <span>наставники в кожному класі: україномовний і англомовний</span>
+      </p>
+
+      <article class="program__half program__half--en" data-reveal style="--reveal-delay:120ms">
+        <h3 class="program__name" lang="en">Cambridge</h3>
+        <p class="program__kind">Друга половина дня — англійською</p>
+        <dl class="program__levels">
+          <div><dt lang="en">Cambridge Primary</dt><dd>5–11 років</dd></div>
+          <div><dt lang="en">Lower Secondary</dt><dd>11–14 років</dd></div>
+          <div><dt>Предмети</dt><dd><span lang="en">English, Mathematics, Science</span></dd></div>
+          <div><dt>Перевірка</dt><dd><span lang="en">Checkpoint</span>-тести</dd></div>
+        </dl>
+        <p class="program__more"><FutureLink note={FUTURE}>Програма Cambridge</FutureLink></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .program__split { position: relative; display: grid; gap: var(--s-6); }
+  .program__axis { display: none; }
+  .program__half { display: grid; gap: var(--s-3); align-content: start; }
+  .program__half p { color: var(--color-white); max-width: 46ch; }
+  .program__name {
+    font-size: clamp(3rem, 2rem + 4vw, 5.5rem);
+    line-height: 1; letter-spacing: -0.03em;
+  }
+  .program__half--en .program__name {
+    font-weight: 300;
+    font-variation-settings: "slnt" var(--slant-echo);
+  }
+  .program__kind { font-weight: 700; }
+  .program__half .program__kind { color: var(--color-on-navy-accent); }
+  .program__levels { margin: var(--s-2) 0 0; display: grid; gap: 0; }
+  .program__levels div {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-4);
+    padding-block: var(--s-3);
+    border-top: var(--hairline) solid var(--color-rule-on-navy);
+  }
+  .program__levels dt { font-weight: 700; }
+  .program__levels dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+  .program__more { margin-top: var(--s-2); }
+
+  .program__pair {
+    display: flex; align-items: center; gap: var(--s-4);
+    padding: var(--s-4) var(--s-5);
+    border: var(--hairline) solid var(--color-rule-on-navy);
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+  }
+  .program__two {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: var(--fs-h2); line-height: 1;
+    color: var(--color-on-navy-accent);
+  }
+
+  @media (min-width: 900px) {
+    .program__split {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--col-gap);
+      row-gap: var(--s-6);
+      padding-top: var(--s-4);
+    }
+    .program__axis {
+      display: block; position: absolute;
+      left: calc(50% - var(--axis-w) / 2); top: 0; bottom: 0;
+      width: var(--axis-w);
+      background: var(--color-on-navy-accent);
+    }
+    .program__half--ua { grid-column: 1 / span 5; grid-row: 2; }
+    .program__half--en { grid-column: 8 / span 5; grid-row: 2; }
+    .program__pair {
+      grid-column: 4 / span 6; grid-row: 1; justify-self: center;
+      position: relative; z-index: 1;
+      background: var(--color-navy);
+      border-color: var(--color-on-navy-accent);
+      text-align: left;
+    }
+  }
+</style>

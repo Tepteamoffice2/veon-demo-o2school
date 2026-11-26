@@ -1,0 +1,53 @@
+---
+import { Image } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import monLogo from "../assets/mon-logo.png";
+import cambridgeLogo from "../assets/cambridge-logo.png";
+import { FUTURE } from "../data/school";
+---
+<section id="trust" class="trust" aria-label="Ліцензії та сертифікація">
+  <div class="container">
+    <div class="trust__inner" data-reveal>
+      <ul class="trust__marks" role="list">
+        <li>
+          <Image src={monLogo} alt="Міністерство освіти і науки України" widths={[180, 360]} sizes="180px" class="trust__logo trust__logo--mon" loading="lazy" />
+          <p>Нова українська школа: ліцензія на освітню діяльність для кожної з чотирьох адрес</p>
+        </li>
+        <li>
+          <Image src={cambridgeLogo} alt="Cambridge Assessment International Education" widths={[200, 400]} sizes="200px" class="trust__logo trust__logo--cam" loading="lazy" />
+          <p>Сертифікована школа Cambridge Assessment International Education</p>
+        </li>
+      </ul>
+      <p class="trust__more"><FutureLink note={FUTURE}>Ліцензії та сертифікати</FutureLink></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .trust { padding-block: var(--s-6); position: relative; }
+  .trust__inner {
+    border-block: var(--hairline) solid var(--color-rule);
+    padding-block: var(--s-5);
+    display: grid; gap: var(--s-4);
+  }
+  .trust__marks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
+  .trust__marks li { display: grid; gap: var(--s-3); align-content: start; }
+  .trust__marks p { font-size: var(--fs-15); color: var(--color-muted); max-width: 40ch; }
+  .trust__logo { height: 32px; width: auto; mix-blend-mode: multiply; }
+  .trust__logo--cam { height: 34px; }
+  .trust__more { font-size: var(--fs-15); }
+
+  @media (min-width: 600px) {
+    .trust__marks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 900px) {
+    /* the strip fills the lower left of the first screen, beside the photo that runs down from the hero */
+    .trust { padding-block: var(--s-5) var(--s-6); min-height: calc(var(--hero-overlap) + var(--s-6)); }
+    /* the hero photo overlaps on the right: the strip keeps to the left half of the axis */
+    .trust__inner { width: calc(50% - var(--col-gap)); }
+    .trust__marks { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (min-width: 1100px) {
+    .trust__marks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

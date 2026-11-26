@@ -1,0 +1,159 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { contacts } from "../data/school";
+
+const nav = [
+  { href: "#program", label: "Програми" },
+  { href: "#path", label: "Вік і класи" },
+  { href: "#locations", label: "Локації і вартість" },
+  { href: "#activities", label: "Гуртки і табори" },
+  { href: "#admission", label: "Вступ" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="site-header" data-rec="R-014,R-006">
+  <div class="site-header__inner container">
+    <a class="site-header__logo" href="#top" aria-label="O2 School, на початок сторінки">
+      <Logo />
+    </a>
+
+    <nav class="site-nav" aria-label="Головне меню">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="site-header__phone" href={contacts.phoneHref} data-rec="R-002">{contacts.phoneShort}</a>
+      <a class="btn btn--outline site-header__cta" href="#admission" data-rec="R-002">Записатися на екскурсію</a>
+      <a class="icon-btn site-header__call" href={contacts.phoneHref} aria-label={`Подзвонити: ${contacts.phoneShort}`}>
+        <Icon name="phone" />
+      </a>
+      <details class="menu" data-menu>
+        <summary class="icon-btn" aria-label="Меню">
+          <span class="menu__open"><Icon name="menu" /></span>
+          <span class="menu__close"><Icon name="close" /></span>
+        </summary>
+        <div class="menu__panel">
+          <nav aria-label="Меню на телефоні">
+            <ul>
+              {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            </ul>
+          </nav>
+          <p class="menu__contacts">
+            <a href={contacts.phoneHref}>{contacts.phoneFull}</a>
+            <a href={`mailto:${contacts.email}`}>{contacts.email}</a>
+          </p>
+          <a class="btn btn--primary btn--block" href="#admission">Записатися на екскурсію</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Close the mobile menu after an anchor is chosen or on Escape.
+  const menu = document.querySelector<HTMLDetailsElement>("[data-menu]");
+  if (menu) {
+    menu.addEventListener("click", (e) => {
+      const a = (e.target as HTMLElement).closest("a");
+      if (a) menu.open = false;
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--color-bg);
+    border-bottom: var(--hairline) solid var(--color-rule);
+  }
+  .site-header__inner {
+    height: var(--header-h);
+    display: flex; align-items: center; gap: var(--s-5);
+  }
+  .site-header__logo {
+    display: inline-flex; align-items: center;
+    width: 148px; min-height: var(--tap);
+    color: var(--color-navy);
+    flex: none;
+  }
+  .site-nav { display: none; }
+  .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--s-1); }
+  .site-nav a {
+    display: inline-flex; align-items: center; min-height: var(--tap);
+    padding-inline: var(--s-3);
+    font-size: var(--fs-15); text-decoration: none; color: var(--color-text); white-space: nowrap;
+    border-radius: var(--radius);
+    transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  }
+  .site-nav a:hover { color: var(--color-accent-strong); background: var(--color-surface); }
+  .site-header__actions { margin-left: auto; display: flex; align-items: center; gap: var(--s-2); }
+  .site-header__phone, .site-header__cta { display: none; }
+  .site-header__phone {
+    align-items: center; min-height: var(--tap); padding-inline: var(--s-2);
+    font-weight: 700; font-size: var(--fs-15); font-variant-numeric: tabular-nums;
+    text-decoration: none; color: var(--color-text); white-space: nowrap;
+  }
+  .site-header__phone:hover { color: var(--color-accent-strong); text-decoration: underline; text-underline-offset: 4px; }
+  .site-header__cta { min-height: var(--tap); font-size: var(--fs-15); }
+
+  .icon-btn {
+    display: inline-grid; place-items: center;
+    width: var(--tap); height: var(--tap);
+    border-radius: var(--radius-pill);
+    color: var(--color-navy);
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .icon-btn:hover { background: var(--color-surface); }
+  .icon-btn:active { transform: scale(.96); }
+
+  .menu { position: static; }
+  .menu summary { list-style: none; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu__close { display: none; }
+  .menu[open] .menu__open { display: none; }
+  .menu[open] .menu__close { display: inline; }
+  .menu__panel {
+    position: fixed; left: 0; right: 0; top: var(--header-h); width: 100%;
+    background: var(--color-bg);
+    border-bottom: var(--hairline) solid var(--color-rule);
+    padding: var(--s-4) var(--gutter) var(--s-6);
+    max-height: calc(100dvh - var(--header-h)); overflow-y: auto;
+  }
+  .menu__panel ul { list-style: none; margin: 0; padding: 0; }
+  .menu__panel li + li { border-top: var(--hairline) solid var(--color-rule); }
+  .menu__panel nav a {
+    display: flex; align-items: center; min-height: 52px;
+    font-family: var(--font-display); font-weight: 700; font-size: var(--fs-21);
+    text-decoration: none; color: var(--color-text); white-space: nowrap;
+  }
+  .menu__contacts { display: grid; gap: var(--s-1); margin: var(--s-5) 0; }
+  .menu__contacts a {
+    display: inline-flex; align-items: center; min-height: var(--tap);
+    color: var(--color-accent-strong); text-underline-offset: 4px;
+  }
+
+  @media (min-width: 1180px) {
+    .site-nav { display: block; margin-left: var(--s-1); }
+    .site-nav a { padding-inline: var(--s-2); }
+    .site-header__cta { display: inline-flex; }
+    .menu { display: none; }
+    .site-header__logo { width: 148px; }
+    .site-header__inner { gap: var(--s-4); }
+  }
+  /* the number in the header from 1360 (1440 target: always visible); below that the phone is one tap away in the hero */
+  @media (min-width: 1360px) {
+    .site-header__phone { display: inline-flex; }
+    .site-header__call { display: none; }
+    .site-nav a { padding-inline: var(--s-3); }
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+import SectionHead from "./SectionHead.astro";
+// products_services[5], C-012, C-013
+const items = [
+  { dt: "Харчування", dd: "Триразове і фруктовий перекус" },
+  { dt: "Домашні завдання", dd: "Виконують у школі" },
+  { dt: "Класи", dd: "Малокомплектні" },
+  { dt: "Безпека", dd: "Охорона і відеоспостереження" },
+  { dt: "Укриття", dd: "Сертифіковане, у кожній локації" },
+  { dt: "Супровід", dd: "Медсестра і психолог" },
+];
+---
+<section id="day" class="day section" aria-labelledby="day-title">
+  <div class="container">
+    <SectionHead id="day" title="Повний день у школі" echo="A full school day, Monday to Friday" />
+    <div class="day__grid">
+      <p class="day__time" data-reveal>
+        <span class="visually-hidden">Понеділок–п'ятниця, з 08:30 до 19:00</span>
+        <span aria-hidden="true" class="day__num"><span>08:30–</span><span>19:00</span></span>
+      </p>
+      <div class="day__list" data-reveal style="--reveal-delay:60ms">
+        <p class="day__caption">Пн–Пт. Що входить у день:</p>
+        <dl>
+          {items.map((i) => <div><dt>{i.dt}</dt><dd>{i.dd}</dd></div>)}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .day { background: var(--color-surface); }
+  .day :global(.echo) { color: var(--color-muted); }
+  .day__grid { display: grid; gap: var(--s-6); }
+  .day__time { margin: 0; }
+  .day__num {
+    display: flex; flex-wrap: wrap;
+    font-family: var(--font-display); font-weight: 700;
+    font-size: var(--fs-figure); line-height: .95; letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-navy);
+  }
+  .day__num > span { white-space: nowrap; }
+  .day__caption { font-weight: 700; margin-bottom: var(--s-3); }
+  .day__list dl { margin: 0; }
+  .day__list dl div {
+    display: grid; gap: var(--s-1);
+    padding-block: var(--s-4);
+    border-top: var(--hairline) solid var(--color-rule);
+  }
+  .day__list dl div:last-child { border-bottom: var(--hairline) solid var(--color-rule); }
+  .day__list dt { font-weight: 700; }
+  .day__list dd { margin: 0; color: var(--color-muted); }
+
+  @media (min-width: 600px) {
+    .day__list dl div { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s-5); }
+  }
+  @media (min-width: 900px) {
+    .day__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: var(--s-6); }
+    .day__time { grid-column: 1 / -1; }
+    /* the list spans both halves of the axis: three facts left, three right */
+    .day__list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+    .day__caption { grid-column: 1 / -1; }
+    .day__list dl { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(3, auto); column-gap: calc(var(--col-gap) * 2); }
+    .day__list dl div:nth-child(3), .day__list dl div:last-child { border-bottom: var(--hairline) solid var(--color-rule); }
+  }
+</style>
